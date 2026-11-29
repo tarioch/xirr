@@ -127,3 +127,10 @@ def test_xnpv(valuesPerDateString, rate, expected):
 def test_listsXirr(dates, values, expected):
     actual = listsXirr(dates, values)
     assert round(actual, 4) == expected
+
+
+@pytest.mark.parametrize("values", [[-100], [-100, 110, -500]])
+def test_listsXirr_rejects_unpaired_cash_flows(values):
+    dates = [datetime(2019, 1, 1), datetime(2020, 1, 1)]
+    with pytest.raises(ValueError):
+        listsXirr(dates, values)
