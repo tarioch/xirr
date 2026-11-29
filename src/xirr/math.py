@@ -88,7 +88,7 @@ def listsXirr(
     whichXirr: Callable[[dict[datetime.date, float]], float | None] = xirr,
 ) -> float | None:
     """A convenience function that takes two lists of dates and values rather
-    than a combined dictionary.
+    than a combined dictionary. Raises ValueError if their lengths differ.
 
     Use whichXirr to select the actuall xirr function to use.
 
@@ -97,6 +97,6 @@ def listsXirr(
     Because this overwrites entries with identical dates.
     """
     valuesPerDate: dict[datetime.date, float] = {}
-    for date, value in zip(dates, values, strict=False):
+    for date, value in zip(dates, values, strict=True):
         valuesPerDate[date] = valuesPerDate.get(date, 0) + value
     return whichXirr(valuesPerDate)
