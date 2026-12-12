@@ -129,6 +129,14 @@ def test_listsXirr(dates, values, expected):
     assert round(actual, 4) == expected
 
 
+def test_listsXirr_uses_whichXirr():
+    # xirr reports this extreme rate, cleanXirr returns None for it
+    dates = [datetime(2019, 12, 31), datetime(2020, 3, 5)]
+    values = [-100, 1000]
+    assert listsXirr(dates, values) == approx(412461.6383, rel=1e-9, abs=1e-4)
+    assert listsXirr(dates, values, cleanXirr) is None
+
+
 @pytest.mark.parametrize("values", [[-100], [-100, 110, -500]])
 def test_listsXirr_rejects_unpaired_cash_flows(values):
     dates = [datetime(2019, 1, 1), datetime(2020, 1, 1)]
