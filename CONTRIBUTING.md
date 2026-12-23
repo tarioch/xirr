@@ -21,6 +21,9 @@ uv sync --locked --dev
 
 Python 3.12 to 3.14 are supported and tested.
 
+The documentation is only built with Python 3.14 (`requires-python` of the `docs` dependency group), use that version for
+the `sphinx-build` command below.
+
 ## Checks
 
 CI runs the same commands, all of them have to pass:
